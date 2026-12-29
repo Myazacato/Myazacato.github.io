@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=154">
+<link rel="stylesheet" href="style.css?v=155">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -33,27 +33,76 @@
 <main id="top">
 
   <!-- ============ HERO ============ -->
+  <!-- An open ring binder: the left page introduces, the right page is a
+       collage of the work, and the side tabs jump to each case study. -->
   <section class="hero">
-    <div class="hero-text">
-      <p class="eyebrow">Product/web designer &middot; Game Design &middot; UI illustration</p>
-      <h1>Carolina<br>Toyoshima</h1>
-      <p class="lede">
-        I turn complicated problems into visual experiences people love
-        using. In my free time I do illustrations, play and make games, and
-        try to keep my plants alive.
-      </p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#play">Play in your browser</a>
-        <a class="btn" href="#cases">See the work</a>
+    <div class="binder">
+      <span class="scrap scrap-fabric" aria-hidden="true"></span>
+      <span class="scrap scrap-card" aria-hidden="true"></span>
+      <a class="scrap scrap-ticket" href="#play">
+        <b>Admit one</b>
+        <span>Diana &middot; playable demo</span>
+      </a>
+
+      <nav class="binder-tabs" aria-label="Case studies">
+        <a href="#case-diana" aria-label="01 Diana">01</a>
+        <a href="#case-entrelacos" aria-label="02 Entrela&ccedil;os">02</a>
+        <a href="#case-nia" aria-label="03 Nia">03</a>
+        <a href="#case-pixel-party" aria-label="04 Pixel Party">04</a>
+        <a href="#case-uds" aria-label="05 UDS">05</a>
+      </nav>
+
+      <div class="page page-left">
+        <span class="tape tape-silver" aria-hidden="true"></span>
+        <p class="eyebrow">Product/web designer &middot; Game Design &middot; UI illustration</p>
+        <h1>Carolina<br>Toyoshima</h1>
+        <p class="lede">
+          I turn complicated problems into visual experiences people love
+          using. In my free time I do illustrations, play and make games, and
+          try to keep my plants alive.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#play">Play in your browser</a>
+          <a class="btn" href="#cases">See the work</a>
+        </div>
+        <ul class="hero-links">
+          <li><a href="https://github.com/Myazacato">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/ctoyoshima/">LinkedIn</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <img class="sticker-cat" src="assets/hero/captain-sticker.png" alt="" aria-hidden="true">
       </div>
-      <ul class="hero-links">
-        <li><a href="https://github.com/Myazacato">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/ctoyoshima/">LinkedIn</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-    <div class="hero-art-frame">
-      <img class="hero-art" src="assets/art/astronaut-study.png" alt="" aria-hidden="true">
+
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+      <div class="page page-right">
+        <div class="snap snap-astro">
+          <img src="assets/art/astronaut-study.png" alt="Line drawing of a floating astronaut">
+        </div>
+        <a class="snap snap-sketch" href="#case-entrelacos">
+          <img src="assets/hero/sketches.jpg" alt="Entrela&ccedil;os: notebook sketches">
+        </a>
+        <a class="snap snap-party" href="#case-pixel-party">
+          <img src="assets/hero/pixelparty.jpg" alt="Pixel Party: welcome screen">
+        </a>
+        <a class="snap snap-nia" href="#case-nia">
+          <img src="assets/hero/nia.jpg" alt="Nia: chat assistant on laptop and phone">
+        </a>
+        <a class="snap snap-entre" href="#case-entrelacos">
+          <img src="assets/hero/entrelacos.jpg" alt="Entrela&ccedil;os: home screen">
+        </a>
+        <span class="tape tape-black" aria-hidden="true"></span>
+        <span class="dot-sticker dot-teal" aria-hidden="true"></span>
+        <span class="dot-sticker dot-orange" aria-hidden="true"></span>
+        <svg class="clip" viewBox="0 0 24 64" aria-hidden="true"><path d="M7 18v32a5 5 0 0 0 10 0V12a7 7 0 0 0-14 0v40a9 9 0 0 0 18 0V20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <div class="tag" aria-hidden="true">
+          <b>Specimen</b>
+          <span>Class: designer</span>
+          <span>Also: games, art</span>
+          <span>Plants: alive (so far)</span>
+          <i class="barcode"></i>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -623,7 +672,7 @@
   <p>&copy; <span id="year"></span> Carolina Toyoshima &middot; Built by hand, no framework.</p>
 </footer>
 
-<script src="site.js?v=154"></script>
-<script src="demo.js?v=154"></script>
+<script src="site.js?v=155"></script>
+<script src="demo.js?v=155"></script>
 </body>
 </html>
