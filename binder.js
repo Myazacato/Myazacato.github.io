@@ -300,6 +300,20 @@
 
   binder.querySelector('.leaf > .cover').addEventListener('click', () => turnTo(1));
 
+  // A click beside the book closes it. The press has to start outside too, so a
+  // page dragged past the edge doesn't count, and the game and links are left
+  // alone. On phones closing shortens the page, so only the intro area counts.
+  let pressedOutside = false;
+  window.addEventListener('pointerdown', (e) => { pressedOutside = !binder.contains(e.target); }, true);
+  document.addEventListener('click', (e) => {
+    if (!current || !pressedOutside || binder.contains(e.target)) return;
+    if (e.target.closest('a, button, input, label, summary, canvas, .game-frame')) return;
+    if (narrow.matches && !e.target.closest('.hero')) return;
+    if (!window.getSelection().isCollapsed) return;
+    const box = binder.getBoundingClientRect();
+    if (box.bottom > 0 && box.top < window.innerHeight) turnTo(0);
+  });
+
   tabs.forEach((t, i) => t.addEventListener('click', (e) => { e.preventDefault(); turnTo(i + 2); }));
 
   turner.addEventListener('click', (e) => {
