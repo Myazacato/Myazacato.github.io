@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=155">
+<link rel="stylesheet" href="style.css?v=156">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -34,7 +34,10 @@
 
   <!-- ============ HERO ============ -->
   <!-- An open ring binder: the left page introduces, the right page is a
-       collage of the work, and the side tabs jump to each case study. -->
+       collage of the work, and each project has its own spread after that.
+       A .leaf is one sheet: its front is a right page, its back the next left
+       page. Turning lives in binder.js; without it the first spread shows and
+       the tabs are plain links to the case studies. -->
   <section class="hero">
     <div class="binder">
       <span class="scrap scrap-fabric" aria-hidden="true"></span>
@@ -52,7 +55,7 @@
         <a href="#case-uds" aria-label="05 UDS">05</a>
       </nav>
 
-      <div class="page page-left">
+      <div class="page page-left" data-spread="0">
         <span class="tape tape-silver" aria-hidden="true"></span>
         <p class="eyebrow">Product/web designer &middot; Game Design &middot; UI illustration</p>
         <h1>Carolina<br>Toyoshima</h1>
@@ -73,9 +76,8 @@
         <img class="sticker-cat" src="assets/hero/captain-sticker.png" alt="" aria-hidden="true">
       </div>
 
-      <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-
-      <div class="page page-right">
+      <div class="leaf">
+      <div class="page page-right" data-spread="0">
         <div class="snap snap-astro">
           <img src="assets/art/astronaut-study.png" alt="Line drawing of a floating astronaut">
         </div>
@@ -102,6 +104,161 @@
           <span>Plants: alive (so far)</span>
           <i class="barcode"></i>
         </div>
+      </div>
+        <div class="page page-left page-back" data-spread="1">
+          <p class="eyebrow">Side-scrolling delivery roguelite &middot; In development</p>
+          <h2>Diana</h2>
+          <p class="lede">Take a contract, fly the lane, get graded on arrival, then spend seeds on new modules and take a harder one. Every asset and UI element is hand-made by me.</p>
+          <ul class="labels"><li>Godot 4.6</li><li>Game Balancing</li><li>Assets and UI</li></ul>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#case-diana">Read the case study</a>
+            <a class="btn" href="#play">Play the demo</a>
+          </div>
+          <span class="page-no" aria-hidden="true">01</span>
+        </div>
+      </div>
+
+      <div class="leaf">
+        <div class="page page-right" data-spread="1">
+          <a class="snap snap-at tape-cyan" href="#play" style="--x:8%;--y:8%;--w:78%;--h:34%;--tilt:-2.5deg;">
+            <img src="assets/hero/diana-flight.jpg" alt="Diana gameplay: flying past zappers and fuel canisters" loading="lazy">
+          </a>
+          <a class="snap snap-at tape-pink" href="#play" style="--x:28%;--y:49%;--w:64%;--h:29%;--tilt:3deg;">
+            <img src="assets/hero/diana-title.jpg" alt="Diana title screen" loading="lazy">
+          </a>
+          <span class="dot-sticker dot-orange" style="left:80%;top:39%" aria-hidden="true"></span>
+          <img class="pixel-photo" src="assets/game/polaroid.png" alt="" aria-hidden="true">
+          <div class="note note-green" style="left:52%;top:80%;width:38%;--tilt:-3deg">
+            <b>Playable</b>
+            The core loop runs right here in your browser.
+          </div>
+        </div>
+        <div class="page page-left page-back" data-spread="2">
+          <p class="eyebrow">A calm, culturally-native puzzle game for Brazil</p>
+          <h2>Entrela&ccedil;os</h2>
+          <p class="lede">A quiet, locally-fluent word game built for the micro-moment: the two minutes in a queue, the morning coffee.</p>
+          <ul class="labels"><li>Figma</li><li>Google AI Studio</li><li>Google Play</li></ul>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#case-entrelacos">Read the case study</a>
+            
+          </div>
+          <span class="page-no" aria-hidden="true">02</span>
+        </div>
+      </div>
+
+      <div class="leaf">
+        <div class="page page-right" data-spread="2">
+          <a class="snap snap-at tape-pink" href="#case-entrelacos" style="--x:7%;--y:7%;--w:58%;--h:30%;--tilt:-3deg;">
+            <img src="assets/hero/sketches.jpg" alt="Entrela&ccedil;os: notebook sketches" loading="lazy">
+          </a>
+          <a class="snap snap-at tape-cyan" href="#case-entrelacos" style="--x:56%;--y:24%;--w:34%;--h:52%;--tilt:4deg;--pos:top;">
+            <img src="assets/hero/entrelacos.jpg" alt="Entrela&ccedil;os: home screen" loading="lazy">
+          </a>
+          <a class="snap snap-at" href="#case-entrelacos" style="--x:14%;--y:41%;--w:34%;--h:52%;--tilt:-4deg;--pos:top;">
+            <img src="assets/hero/entrelacos-level.jpg" alt="Entrela&ccedil;os: a level in progress" loading="lazy">
+          </a>
+          <span class="dot-sticker dot-teal" style="left:74%;top:8%" aria-hidden="true"></span>
+          <div class="note note-yellow" style="left:54%;top:80%;width:38%;--tilt:-2deg">
+            <b>Paper first</b>
+            Where it actually started, before any screen.
+          </div>
+        </div>
+        <div class="page page-left page-back" data-spread="3">
+          <p class="eyebrow">An AI assistant, designed to feel human &middot; NFON</p>
+          <h2>Nia</h2>
+          <p class="lede">I mapped the support journey to find where repetitive questions cost the most time, then designed Nia as the confident frontline across the web app and site.</p>
+          <ul class="labels"><li>Figma</li><li>DaisyUI</li></ul>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#case-nia">Read the case study</a>
+            
+          </div>
+          <span class="page-no" aria-hidden="true">03</span>
+        </div>
+      </div>
+
+      <div class="leaf">
+        <div class="page page-right" data-spread="3">
+          <a class="snap snap-at tape-cyan" href="#case-nia" style="--x:8%;--y:8%;--w:42%;--h:54%;--tilt:-3.5deg;--pos:bottom;">
+            <img src="assets/hero/nia-chat.jpg" alt="Nia: a chat conversation" loading="lazy">
+          </a>
+          <a class="snap snap-at tape-pink" href="#case-nia" style="--x:47%;--y:14%;--w:46%;--h:26%;--tilt:3deg;">
+            <img src="assets/hero/nia.jpg" alt="Nia on laptop and phone" loading="lazy">
+          </a>
+          <a class="snap snap-at" href="#case-nia" style="--x:26%;--y:60%;--w:64%;--h:32%;--tilt:-2deg;">
+            <img src="assets/hero/nia-research.jpg" alt="Nia: support-agent journey map" loading="lazy">
+          </a>
+          <span class="dot-sticker dot-orange" style="left:78%;top:42%" aria-hidden="true"></span>
+          <div class="note note-pink" style="left:52%;top:45%;width:34%;--tilt:4deg">
+            <b>Voice</b>
+            Tone as a design material.
+          </div>
+        </div>
+        <div class="page page-left page-back" data-spread="4">
+          <p class="eyebrow">Looking-for-players, without the toxicity</p>
+          <h2>Pixel Party</h2>
+          <p class="lede">A cross-platform tool that lets gamers spin up a casual co-op, ranked, or in-person board-game session in minutes, no group-chat back-and-forth.</p>
+          <ul class="labels"><li>Figma</li></ul>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#case-pixel-party">Read the case study</a>
+            
+          </div>
+          <span class="page-no" aria-hidden="true">04</span>
+        </div>
+      </div>
+
+      <div class="leaf">
+        <div class="page page-right" data-spread="4">
+          <a class="snap snap-at tape-pink" href="#case-pixel-party" style="--x:7%;--y:7%;--w:32%;--h:50%;--tilt:-4deg;--pos:top;">
+            <img src="assets/hero/pixelparty.jpg" alt="Pixel Party: welcome screen" loading="lazy">
+          </a>
+          <a class="snap snap-at" href="#case-pixel-party" style="--x:36%;--y:12%;--w:30%;--h:47%;--tilt:2deg;--pos:top;">
+            <img src="assets/hero/pixelparty-game.jpg" alt="Pixel Party: choosing a game" loading="lazy">
+          </a>
+          <a class="snap snap-at tape-cyan" href="#case-pixel-party" style="--x:63%;--y:7%;--w:31%;--h:49%;--tilt:5deg;--pos:top;">
+            <img src="assets/hero/pixelparty-poll.jpg" alt="Pixel Party: date poll" loading="lazy">
+          </a>
+          <a class="snap snap-at tape-pink" href="#case-pixel-party" style="--x:9%;--y:61%;--w:56%;--h:33%;--tilt:-2deg;">
+            <img src="assets/hero/pixelparty-roadmap.jpg" alt="Pixel Party: process roadmap" loading="lazy">
+          </a>
+          <span class="dot-sticker dot-teal" style="left:78%;top:57%" aria-hidden="true"></span>
+          <div class="note note-green" style="left:61%;top:75%;width:33%;--tilt:4deg">
+            <b>Core idea</b>
+            Watching players pointed at one thing: speed.
+          </div>
+        </div>
+        <div class="page page-left page-back" data-spread="5">
+          <p class="eyebrow">Craft at scale &middot; UI Components</p>
+          <h2>Unified Design System</h2>
+          <p class="lede">A token-based design system unifying a large legacy ecosystem across web, iOS, Android, and a desktop admin portal.</p>
+          <ul class="labels"><li>Tokens</li><li>Components</li><li>Storybook</li></ul>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#case-uds">Read the case study</a>
+            
+          </div>
+          <span class="page-no" aria-hidden="true">05</span>
+        </div>
+      </div>
+
+      <div class="page page-right" data-spread="5">
+        <a class="snap snap-at tape-cyan" href="#case-uds" style="--x:7%;--y:8%;--w:76%;--h:37%;--tilt:-2.5deg;">
+          <img src="assets/hero/uds-tokens.jpg" alt="Unified Design System: semantic tokens" loading="lazy">
+        </a>
+        <a class="snap snap-at tape-pink" href="#case-uds" style="--x:18%;--y:50%;--w:74%;--h:37%;--tilt:3deg;">
+          <img src="assets/hero/uds-components.jpg" alt="Unified Design System: component variants" loading="lazy">
+        </a>
+        <span class="dot-sticker dot-orange" style="left:80%;top:34%" aria-hidden="true"></span>
+        <div class="note note-yellow" style="left:6%;top:80%;width:36%;--tilt:-4deg">
+          <b>Four principles</b>
+          Innovative, Helpful, Seamless, Focused.
+        </div>
+      </div>
+
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+      <div class="turner" hidden>
+        <button type="button" data-turn="-1" aria-label="Previous page">&larr;</button>
+        <span class="turner-label" role="status">Drag a page to turn it</span>
+        <button type="button" data-turn="1" aria-label="Next page">&rarr;</button>
       </div>
     </div>
   </section>
@@ -672,7 +829,8 @@
   <p>&copy; <span id="year"></span> Carolina Toyoshima &middot; Built by hand, no framework.</p>
 </footer>
 
-<script src="site.js?v=155"></script>
-<script src="demo.js?v=155"></script>
+<script src="site.js?v=156"></script>
+<script src="binder.js?v=156"></script>
+<script src="demo.js?v=156"></script>
 </body>
 </html>
