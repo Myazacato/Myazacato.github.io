@@ -104,68 +104,118 @@ main, .topbar, footer { position: relative; z-index: 1; }
   padding: clamp(48px, 7vw, 90px) max(24px, 5vw) clamp(110px, 10vw, 130px);
 }
 
-/* The binder is built from plain CSS so it stays light. Everything on the
-   right page is placed in percentages, so the collage scales as one piece. */
+/* The binder is a cloth cover, a metal ring bar and a stack of sheets.
+   binder.js sets --open: 0 is the closed book, 1 is open. While closed the
+   book is only the right half, so the whole binder slides to stay centred. */
 .binder {
   --paper: #e9e8ee;
   --ink: #17122b;
   --ink-dim: #4b4563;
+  --open: 1;
+  --rim: 7px;                 /* cloth showing around the pages */
+  --gap: 22px;                /* from the spine to the edge of the paper */
+  --cloth: #3246ba url(assets/hero/cloth.jpg) 0 0 / 240px;
+  --ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 44'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M12 30C20 6 84 6 92 30' stroke='%233c3a47' stroke-width='10'/%3E%3Cpath d='M12 30C20 6 84 6 92 30' stroke='%23c9c9d1' stroke-width='7.5'/%3E%3Cpath d='M14 26C24 6 80 6 90 26' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M52 7.5v9' stroke='%233c3a47' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E");
+  --slot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 44'%3E%3Ccircle cx='12' cy='31' r='8.5'/%3E%3Ccircle cx='92' cy='31' r='8.5'/%3E%3Cpath d='M12 30C20 6 84 6 92 30' fill='none' stroke='%23000' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E");
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border-radius: 10px;
-  background: #2b2933;
-  padding: 7px;
-  box-shadow: 0 0 0 1px #56526a, 0 40px 80px rgba(0,0,0,.6);
+  padding: var(--rim);
+  transform: translateX(calc((var(--open) - 1) * 25%));
 }
+.binder.is-closed { --open: 0; }
+
+.binder-floor, .binder-case { position: absolute; pointer-events: none; }
+.binder-floor {
+  z-index: -1;
+  inset: 0 0 0 calc((1 - var(--open)) * 50%);
+  border-radius: 10px;
+  box-shadow: 0 34px 60px rgba(0,0,0,.6);
+}
+.binder-case { inset: 0 0 0 50%; border-radius: 0 10px 10px 0; background: var(--cloth); }
+.binder-back { inset: 0 calc(50% + var(--gap)) 0 0; border-radius: 10px 0 0 10px; }
+.binder.is-closed .binder-back, .binder.is-opening .binder-back { visibility: hidden; }
+/* Photos that stick out of the first page slide out as the cover lifts. */
+.binder.is-opening .page-right.is-shown { clip-path: inset(calc(var(--open) * -90px)); }
 
 .page {
   position: relative;
   z-index: 1;
   min-width: 0;
   min-height: 640px;
+}
+/* The paper is its own layer so the ring holes can be cut out of it without
+   cutting the photos. Each cut follows the ring lying underneath, so a ring
+   seems to go through the page, yet a turning sheet always passes over it. */
+.page-left::before, .page-right::before, .board::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 var(--gap) 0 0;
+  border-radius: 5px 3px 3px 5px;
   background:
     radial-gradient(circle, rgba(23,18,43,.13) 1px, transparent 1.3px) 0 0 / 18px 18px,
     var(--paper);
+  --cuts: right calc(var(--gap) - 96px) top calc(var(--rim) * -1) / 104px calc((100% + 2 * var(--rim)) / 4) repeat-y;
+  -webkit-mask: var(--slot) var(--cuts), linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: var(--slot) var(--cuts), linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.page-right::before {
+  inset: 0 0 0 calc(var(--gap) - 44px);
+  border-radius: 3px 5px 5px 3px;
+  --cuts: left calc(var(--gap) - 96px) top calc(var(--rim) * -1) / 104px calc((100% + 2 * var(--rim)) / 4) repeat-y;
 }
 .page-left {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 84px 40px 72px 44px;
-  border-radius: 5px 0 0 5px;
-  box-shadow: inset -46px 0 40px -34px rgba(23,18,43,.4);
+  padding: 84px 62px 72px 44px;
 }
-.page-right {
-  border-radius: 0 5px 5px 0;
-  box-shadow: inset 46px 0 40px -34px rgba(23,18,43,.4);
-}
+/* A clear border keeps the collage's percentages away from the holes. */
+.page-right { border-left: 44px solid transparent; }
 
-/* Spine and rings */
-.rings {
-  position: absolute;
-  z-index: 200;               /* above every sheet, see binder.js */
-  pointer-events: none;
-  inset: 20px auto 20px 50%;
-  width: 20px;
-  margin-left: -10px;
+/* Inside of the front cover: cloth board with the intro page glued on */
+.board { padding: 91px 62px 79px 51px; }
+.board::before, .board::after { --cuts: right calc(var(--gap) - 96px) top 0 / 104px 25% repeat-y; }
+.board::before { inset: var(--rim) var(--gap) var(--rim) var(--rim); --cuts: right calc(var(--gap) - 96px) top calc(var(--rim) * -1) / 104px calc((100% + 2 * var(--rim)) / 4) repeat-y; }
+.board::after { z-index: -2; border-radius: 10px 0 0 10px; background: var(--cloth); }
+
+/* Front of the closed book */
+.cover {
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
-  background: linear-gradient(90deg, #4a4853, #77747f 50%, #4a4853);
+  justify-content: space-between;
+  padding: 64px 48px 56px 76px;
+  border-radius: 4px 10px 10px 4px;
+  background:
+    linear-gradient(90deg, rgba(10,12,50,.34) 0 1px, transparent 1px 30px, rgba(10,12,50,.42) 31px 33px, rgba(255,255,255,.16) 35px, transparent 38px),
+    var(--cloth);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), inset -3px -3px 5px rgba(10,12,50,.35), inset 2px 2px 3px rgba(255,255,255,.14);
 }
-.rings i {
-  width: 48px;
-  height: 13px;
-  margin-left: -14px;
-  border: 3px solid #c9c8d2;
-  border-bottom-color: #7f7d8a;
-  border-radius: 50%;
+.binder .cover h1 { margin: 0; color: #fbf6e6; font-size: clamp(44px, 5.8vw, 78px); }
+.cover p { margin: 0; color: #fbf6e6; font: 700 15px/1.75 var(--mono); }
+.binder.can-turn .cover { cursor: pointer; }
+
+/* Ring bar: a flat metal plate with four rings. It lies under every sheet. */
+.rings {
+  position: absolute;
+  pointer-events: none;
+  inset: 0 auto 0 50%;
+  width: 104px;
+  margin-left: -52px;
+  background:
+    var(--ring) 0 0 / 100% 25% repeat-y,
+    radial-gradient(circle, #5d5b68 0 3.5px, transparent 4px) 50% 22px / 12px 12px no-repeat,
+    radial-gradient(circle, #5d5b68 0 3.5px, transparent 4px) 50% calc(100% - 22px) / 12px 12px no-repeat,
+    linear-gradient(#a3a2ac 0 0) 50% 50% / 30px calc(100% - 16px) no-repeat,
+    linear-gradient(#25337f 0 0) 50% 0 / 44px 100% no-repeat;
+  /* The half left of the spine folds out as the cover lifts. */
+  clip-path: inset(0 0 0 calc(52px * (1 - min(1, var(--open) * 3))));
 }
 
-/* Leaves: sheets stacked on the right half, turning around the spine.
-   binder.js sets --angle, --shade and z-index while a sheet moves. */
-.binder > .page-left { grid-area: 1 / 1; }
+/* Sheets at rest lie flat on one side. */
 .leaf, .binder > .page-right { grid-area: 1 / 2; }
 .leaf {
   position: relative;
@@ -173,9 +223,10 @@ main, .topbar, footer { position: relative; z-index: 1; }
   min-width: 0;
   display: grid;
   transform-origin: 0 50%;
-  transform: perspective(2400px) rotateY(calc(var(--angle, 0) * -1deg));
   transform-style: preserve-3d;
 }
+.leaf-cover { margin: calc(var(--rim) * -1) calc(var(--rim) * -1) calc(var(--rim) * -1) 0; }
+.leaf.is-turned, .binder:not(.can-turn) .leaf-cover { transform: rotateY(180deg); }
 .leaf > .page {
   grid-area: 1 / 1;
   backface-visibility: hidden;
@@ -183,16 +234,35 @@ main, .topbar, footer { position: relative; z-index: 1; }
   transform: rotateY(0deg);
 }
 .leaf > .page-back { transform: rotateY(180deg); }
-.leaf > .page::after {
-  content: '';
+.binder .page[data-spread]:not(.is-shown) { visibility: hidden; }
+.binder:not(.can-turn) .page[data-spread="1"], .binder.is-closed .cover[data-spread] { visibility: visible; }
+
+/* A sheet in the air: a chain of narrow strips, each bent a little further
+   than the one before, so the paper curls. Built by binder.js. */
+.mover { position: absolute; inset: 0; pointer-events: none; perspective: 3400px; }
+.mover[hidden] { display: none; }
+.strip { position: absolute; top: 0; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; }
+.mover > .strip { left: 50%; }
+.face {
   position: absolute;
-  inset: 0;
-  z-index: 9;
-  background: #17122b;
-  opacity: var(--shade, 0);
+  left: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.face-back { transform: rotateY(180deg); }
+.face > .page { position: absolute; min-height: 0; }
+.cast {
+  position: absolute;
+  z-index: 60;
+  top: var(--rim); bottom: var(--rim);
+  left: 50%;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, rgba(23,18,43,.5), rgba(23,18,43,.32) 70%, transparent);
+  opacity: 0;
   pointer-events: none;
 }
-.page[data-spread]:not([data-spread="0"]):not(.is-shown), .page.is-away { visibility: hidden; }
+
 .binder.can-turn { touch-action: pan-y; }
 .binder.can-turn .page { cursor: grab; }
 .binder.is-dragging, .binder.is-dragging * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
@@ -228,7 +298,7 @@ main, .topbar, footer { position: relative; z-index: 1; }
 /* Previous / next, under the binder */
 .turner {
   position: absolute;
-  left: 50%;
+  left: calc(50% + (1 - var(--open)) * 25%);
   top: calc(100% + 22px);
   transform: translateX(-50%);
   display: flex;
@@ -240,7 +310,7 @@ main, .topbar, footer { position: relative; z-index: 1; }
   background: var(--panel);
 }
 .turner[hidden] { display: none; }
-.turner-label { min-width: 190px; text-align: center; font: 12.5px/1.3 var(--mono); color: var(--text-dim); }
+.turner-label { min-width: 210px; white-space: nowrap; text-align: center; font: 12.5px/1.3 var(--mono); color: var(--text-dim); }
 .turner button {
   width: 44px; height: 44px;
   border: 0; border-radius: 50%;
@@ -357,7 +427,10 @@ a.snap:hover, a.snap:focus-visible {
 }
 
 /* Loose bits poking out from behind the binder */
-.scrap { position: absolute; z-index: -1; }
+.scrap { position: absolute; z-index: -1; transition: transform .5s, opacity .3s; }
+.binder.is-closed .scrap-ticket { opacity: 0; visibility: hidden; transform: translateY(-60px); }
+.binder.is-closed .scrap-fabric, .binder.is-closed .scrap-card,
+.binder.is-opening .scrap-fabric, .binder.is-opening .scrap-card { opacity: 0; transform: translateX(120px); }
 .scrap-fabric {
   left: -34px; bottom: -58px; width: 180px; height: 250px;
   background: conic-gradient(#2a3fae 25%, #ff2bd6 0 50%, #2a3fae 0 75%, #ff2bd6 0) 0 0 / 22px 22px;
@@ -379,7 +452,7 @@ a.snap:hover, a.snap:focus-visible {
 /* Ink colours for the text, now that it sits on paper */
 .binder .eyebrow { color: #a80c88; font-weight: 700; font-size: 11.5px; letter-spacing: .12em; margin-bottom: 18px; }
 .binder .page h2 { color: var(--ink); font-size: clamp(36px, 4.4vw, 58px); line-height: 1; letter-spacing: -.03em; margin: 0 0 22px; }
-.binder .page h1 { color: var(--ink); font-size: clamp(42px, 5.6vw, 74px); }
+.binder .page h2.name { font-size: clamp(42px, 5.6vw, 74px); line-height: .94; letter-spacing: -.035em; margin-bottom: 28px; }
 .binder .lede { color: var(--ink-dim); font-size: 18px; margin-bottom: 28px; }
 .binder .hero-links a { color: var(--ink-dim); }
 .binder .hero-links a:hover { color: #a80c88; border-color: #a80c88; }
@@ -1348,17 +1421,23 @@ footer p { font-family: var(--mono); font-size: 12.5px; color: var(--text-faint)
 
 /* Binder on small screens: the pages stack and the tabs move to the top. */
 @media (max-width: 900px) {
-  .binder { grid-template-columns: 1fr; max-width: 560px; margin: 34px auto 0; }
+  .binder { --gap: 0px; grid-template-columns: 1fr; max-width: 560px; margin: 34px auto 0; transform: none; border-radius: 10px; background: var(--cloth); }
   /* No sheets here: one spread at a time, its two pages stacked. */
+  .binder-floor, .binder-case, .rings { display: none; }
   .leaf { display: contents; }
-  .leaf > .page, .leaf > .page-back, .binder > .page-left, .binder > .page-right { grid-area: auto; transform: none; }
-  .leaf > .page::after { display: none; }
-  .page[data-spread]:not([data-spread="0"]):not(.is-shown), .page.is-away { display: none; }
+  .leaf > .page, .leaf > .page-back, .binder > .page-right { grid-area: auto; transform: none; }
+  .binder .page[data-spread]:not(.is-shown) { display: none; }
+  .binder:not(.can-turn) .page[data-spread="1"], .binder.is-closed .cover[data-spread] { display: flex; }
+  .binder:not(.can-turn) .page-right[data-spread="1"] { display: block; }
   .page { min-height: 0; }
-  .page-left[data-spread]:not([data-spread="0"]) { padding-bottom: 64px; }
-  .page-left { padding: 76px 24px 120px; border-radius: 5px 5px 0 0; box-shadow: none; }
-  .page-right { aspect-ratio: 5 / 6; border-radius: 0 0 5px 5px; box-shadow: inset 0 24px 24px -22px rgba(23,18,43,.45); }
-  .rings { display: none; }
+  .page-left { padding: 76px 24px 64px; }
+  .board { padding-bottom: 120px; }
+  .page-right { aspect-ratio: 5 / 6; border-left: 0; }
+  .page-left::before, .page-right::before, .board::before { inset: 0; -webkit-mask: none; mask: none; border-radius: 5px 5px 0 0; }
+  .page-right::before { border-radius: 0 0 5px 5px; }
+  .board::after { display: none; }
+  .cover { aspect-ratio: 4 / 5; margin: calc(var(--rim) * -1); padding: 44px 28px 40px 58px; }
+  .turner { left: 50%; }
   .binder-tabs { position: absolute; right: 14px; bottom: 100%; display: flex; gap: 6px; }
   .binder-tabs a, .binder-tabs a.is-left { position: static; width: 44px; height: 44px; margin: 0 0 -4px; border-radius: 8px 8px 0 0; }
   .binder-tabs a:hover, .binder-tabs a:focus-visible, .binder-tabs a.is-left:hover, .binder-tabs a.is-left:focus-visible { transform: translateY(-4px); }

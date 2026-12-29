@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=157">
+<link rel="stylesheet" href="style.css?v=158">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -33,13 +33,17 @@
 <main id="top">
 
   <!-- ============ HERO ============ -->
-  <!-- An open ring binder: the left page introduces, the right page is a
-       collage of the work, and each project has its own spread after that.
-       A .leaf is one sheet: its front is a right page, its back the next left
-       page. Turning lives in binder.js; without it the first spread shows and
-       the tabs are plain links to the case studies. -->
+  <!-- A ring binder that starts closed. A .leaf is one sheet: its front is a
+       right page, its back the next left page. The first leaf is the cover,
+       with the intro on its inside. Turning lives in binder.js; without
+       JavaScript the intro spread shows open and the tabs are plain links. -->
   <section class="hero">
     <div class="binder">
+      <script>document.currentScript.parentElement.classList.add('can-turn', 'is-closed');</script>
+      <span class="binder-floor" aria-hidden="true"></span>
+      <span class="binder-case binder-back" aria-hidden="true"></span>
+      <span class="binder-case" aria-hidden="true"></span>
+      <div class="rings" aria-hidden="true"></div>
       <span class="scrap scrap-fabric" aria-hidden="true"></span>
       <span class="scrap scrap-card" aria-hidden="true"></span>
       <a class="scrap scrap-ticket" href="#play">
@@ -55,10 +59,15 @@
         <a href="#case-uds" aria-label="05 UDS">05</a>
       </nav>
 
-      <div class="page page-left" data-spread="0">
+      <div class="leaf leaf-cover">
+      <div class="page cover" data-spread="0">
+        <h1>Carolina<br>Toyoshima</h1>
+        <p>Product/web designer<br>Game Design<br>UI illustration</p>
+      </div>
+      <div class="page page-left page-back board" data-spread="1">
         <span class="tape tape-silver" aria-hidden="true"></span>
         <p class="eyebrow">Product/web designer &middot; Game Design &middot; UI illustration</p>
-        <h1>Carolina<br>Toyoshima</h1>
+        <h2 class="name">Carolina<br>Toyoshima</h2>
         <p class="lede">I turn complicated problems into things people love using. Off the clock, I draw, make games and try to keep my plants alive.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#play">Play in your browser</a>
@@ -71,9 +80,10 @@
         </ul>
         <img class="sticker-cat" src="assets/hero/captain-sticker.png" alt="" aria-hidden="true">
       </div>
+      </div>
 
       <div class="leaf">
-      <div class="page page-right" data-spread="0">
+      <div class="page page-right" data-spread="1">
         <div class="snap snap-astro">
           <img src="assets/art/astronaut-study.png" alt="Line drawing of a floating astronaut">
         </div>
@@ -101,7 +111,7 @@
           <i class="barcode"></i>
         </div>
       </div>
-        <div class="page page-left page-back" data-spread="1">
+        <div class="page page-left page-back" data-spread="2">
           <p class="eyebrow">Side-scrolling delivery roguelite &middot; In development</p>
           <h2>Diana</h2>
           <p class="lede">Deliver fragile cargo before the fuel runs dry. I drew every asset by hand.</p>
@@ -115,7 +125,7 @@
       </div>
 
       <div class="leaf">
-        <div class="page page-right" data-spread="1">
+        <div class="page page-right" data-spread="2">
           <a class="snap snap-at tape-cyan" href="#play" style="--x:8%;--y:8%;--w:78%;--h:34%;--tilt:-2.5deg;">
             <img src="assets/hero/diana-flight.jpg" alt="Diana gameplay: flying past zappers and fuel canisters" loading="lazy">
           </a>
@@ -129,7 +139,7 @@
             Right here, in your browser.
           </div>
         </div>
-        <div class="page page-left page-back" data-spread="2">
+        <div class="page page-left page-back" data-spread="3">
           <p class="eyebrow">A calm, culturally-native puzzle game for Brazil</p>
           <h2>Entrela&ccedil;os</h2>
           <p class="lede">A quiet word game for the two minutes you spend in a queue.</p>
@@ -143,7 +153,7 @@
       </div>
 
       <div class="leaf">
-        <div class="page page-right" data-spread="2">
+        <div class="page page-right" data-spread="3">
           <a class="snap snap-at tape-pink" href="#case-entrelacos" style="--x:7%;--y:7%;--w:58%;--h:30%;--tilt:-3deg;">
             <img src="assets/hero/sketches.jpg" alt="Entrela&ccedil;os: notebook sketches" loading="lazy">
           </a>
@@ -159,7 +169,7 @@
             No screens yet.
           </div>
         </div>
-        <div class="page page-left page-back" data-spread="3">
+        <div class="page page-left page-back" data-spread="4">
           <p class="eyebrow">An AI assistant, designed to feel human &middot; NFON</p>
           <h2>Nia</h2>
           <p class="lede">Resolution time fell from days to minutes. I designed the AI assistant behind it.</p>
@@ -173,7 +183,7 @@
       </div>
 
       <div class="leaf">
-        <div class="page page-right" data-spread="3">
+        <div class="page page-right" data-spread="4">
           <a class="snap snap-at tape-cyan" href="#case-nia" style="--x:8%;--y:8%;--w:42%;--h:54%;--tilt:-3.5deg;--pos:bottom;">
             <img src="assets/hero/nia-chat.jpg" alt="Nia: a chat conversation" loading="lazy">
           </a>
@@ -189,7 +199,7 @@
             Warmer words, happier users.
           </div>
         </div>
-        <div class="page page-left page-back" data-spread="4">
+        <div class="page page-left page-back" data-spread="5">
           <p class="eyebrow">Looking-for-players, without the toxicity</p>
           <h2>Pixel Party</h2>
           <p class="lede">Finding players is easy. Finding ones worth playing with isn&rsquo;t. This gets you there in minutes.</p>
@@ -203,7 +213,7 @@
       </div>
 
       <div class="leaf">
-        <div class="page page-right" data-spread="4">
+        <div class="page page-right" data-spread="5">
           <a class="snap snap-at tape-pink" href="#case-pixel-party" style="--x:7%;--y:7%;--w:32%;--h:50%;--tilt:-4deg;--pos:top;">
             <img src="assets/hero/pixelparty.jpg" alt="Pixel Party: welcome screen" loading="lazy">
           </a>
@@ -222,7 +232,7 @@
             Speed.
           </div>
         </div>
-        <div class="page page-left page-back" data-spread="5">
+        <div class="page page-left page-back" data-spread="6">
           <p class="eyebrow">Craft at scale &middot; UI Components</p>
           <h2>Unified Design System</h2>
           <p class="lede">Web, iOS, Android and desktop had drifted apart. One set of tokens pulls them back together.</p>
@@ -235,7 +245,7 @@
         </div>
       </div>
 
-      <div class="page page-right" data-spread="5">
+      <div class="page page-right" data-spread="6">
         <a class="snap snap-at tape-cyan" href="#case-uds" style="--x:7%;--y:8%;--w:76%;--h:37%;--tilt:-2.5deg;">
           <img src="assets/hero/uds-tokens.jpg" alt="Unified Design System: semantic tokens" loading="lazy">
         </a>
@@ -249,11 +259,9 @@
         </div>
       </div>
 
-      <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-
       <div class="turner" hidden>
         <button type="button" data-turn="-1" aria-label="Previous page">&larr;</button>
-        <span class="turner-label" role="status">Drag a page to turn it</span>
+        <span class="turner-label" role="status">Click the cover to open it</span>
         <button type="button" data-turn="1" aria-label="Next page">&rarr;</button>
       </div>
     </div>
@@ -670,8 +678,8 @@
   <p>&copy; <span id="year"></span> Carolina Toyoshima &middot; Built by hand, no framework.</p>
 </footer>
 
-<script src="site.js?v=157"></script>
-<script src="binder.js?v=157"></script>
-<script src="demo.js?v=157"></script>
+<script src="site.js?v=158"></script>
+<script src="binder.js?v=158"></script>
+<script src="demo.js?v=158"></script>
 </body>
 </html>
